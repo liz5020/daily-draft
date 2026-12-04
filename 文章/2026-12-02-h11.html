@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini 學術筆記 Gems：論文每頁生成一張筆記圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../站台/style.css">
+</head>
+<body>
+<header class="wrap mast small">
+ <div class="rule1"></div>
+ <div class="dateline"><span>2026年12月2日　星期三</span><span class="mid">第 19 期</span>
+  <div class="theme" role="group" aria-label="顏色模式"><button type="button" data-mode="auto">自動</button><button type="button" data-mode="light">淺色</button><button type="button" data-mode="dark">深色</button></div></div>
+ <h1><a href="../index.html">今日草稿</a></h1>
+ <p class="en">TODAY'S DRAFT</p>
+ 
+ 
+ <nav aria-label="主題"><ul><li><a href="../index.html">首頁</a></li><li><a href="../主題/心理與自我照顧.html">心理與自我照顧</a></li><li><a href="../主題/人生方向與故事.html">人生方向與故事</a></li><li><a href="../主題/思考與決策.html">思考與決策</a></li><li><a href="../主題/學習與研究.html" aria-current=page>學習與研究</a></li><li><a href="../主題/表達與人際關係.html">表達與人際關係</a></li><li><a href="../主題/社會與商業.html">社會與商業</a></li><li><a href="../主題/寫作與設計.html">寫作與設計</a></li><li><a href="../主題/其他.html">其他</a></li><li><a href="../主題/個人系統與工具.html">個人系統與工具</a></li><li><a href="../主題/AI 協作與治理.html">AI 協作與治理</a></li><li><a href="../往期.html">往期</a></li></ul></nav>
+</header>
+
+<div class="crumb wrap"><a href="../各期/2026-12-02.html">← 回到 2026-12-02 這一期</a></div>
+<main class="wrap"><article class="article"><div class="kick">約 1 分鐘　頭條　學習與研究　舊文 11/14</div><h1>Gemini 學術筆記 Gems：論文每頁生成一張筆記圖</h1><p>讀論文很耗力，這篇分享的是一個用 Gemini 的 Gems 功能做的「學術論文引導輔助筆記幫手」：每上傳一頁論文截圖，就產出一張手繪風的重點筆記圖。</p><figure class="diagram"><svg viewBox="0 0 720 190"><rect x="20" y="40" width="152" height="100" rx="8" class="dg-box"/><text x="96.0" y="84.0" text-anchor="middle" class="dg-t">上傳論文</text><text x="96.0" y="106.0" text-anchor="middle" class="dg-t">與核心提示詞</text><line x1="174" y1="90.0" x2="188" y2="90.0" class="dg-line"/><polygon points="188,84.0 188,96.0 195,90.0" class="dg-arrow"/><rect x="196" y="40" width="152" height="100" rx="8" class="dg-box"/><text x="272.0" y="84.0" text-anchor="middle" class="dg-t">同一對話</text><text x="272.0" y="106.0" text-anchor="middle" class="dg-t">只處理一篇</text><line x1="350" y1="90.0" x2="364" y2="90.0" class="dg-line"/><polygon points="364,84.0 364,96.0 371,90.0" class="dg-arrow"/><rect x="372" y="40" width="152" height="100" rx="8" class="dg-box"/><text x="448.0" y="84.0" text-anchor="middle" class="dg-t">每頁搭配提示詞</text><text x="448.0" y="106.0" text-anchor="middle" class="dg-t">聚焦這一頁</text><line x1="526" y1="90.0" x2="540" y2="90.0" class="dg-line"/><polygon points="540,84.0 540,96.0 547,90.0" class="dg-arrow"/><rect x="548" y="40" width="152" height="100" rx="8" class="dg-hl"/><text x="624.0" y="84.0" text-anchor="middle" class="dg-ths">得到一頁</text><text x="624.0" y="106.0" text-anchor="middle" class="dg-ths">一張筆記圖</text></svg><figcaption>使用流程</figcaption></figure><h2>使用方式</h2>
+<ol><li>上傳論文與核心提示詞；</li><li>同一個 Gems 對話只處理同一篇論文，並按頁碼順序；</li><li>每一頁圖片都搭配「為同一篇論文請聚焦筆記這一頁內容」。</li></ol>
+<p>小提醒：畫好的筆記圖可以逐一或合併上傳到 NotebookLM 繼續整理。</p>
+<h2>需要提供什麼</h2>
+<ul><li>論文期刊截圖（必做）；</li><li>論文所屬的領域範疇、論文題目與主軸；</li><li>務必搭配 Pro 模型，以提升精準度。</li></ul>
+<h2>示範與提醒</h2>
+<p>示範的是一篇德語助動詞構式的語料庫語言學論文，輸出圖有原頁圈註、中文說明、「費曼譯文」與「批判／失調（Red Flag）」欄，還有手繪示意。作者強調：這不是要取代學術閱讀的基本功，而是加速輔助；AI 產出仍容易出錯，需要紮實的領域知識並仔細對照檢查。</p>
+<p>以示範的輸出為例：圖的左半是論文頁面，用紅框圈出重點表格，右半是中文手寫註解。「費曼譯文」欄把表格的核心邏輯翻成白話，「批判／失調」欄則指出方法的限制，例如某個分數被義項數人為墊高，讓你一邊讀就一邊保持懷疑。下方還有手繪示意圖，對照兩種情況的差別。留言裡，作者笑說自己「只是找到獵奇的用法」，也有讀者說很需要，正在迷惘中。</p>
+<h2>可以怎麼用</h2>
+<p>即使不用 Gems，也可以借用「每讀一頁就要求自己產出一個重點與一個質疑」的節奏。</p><p class="src">來源與備註：Threads 帳號「數位敘事力期刊」，2026-03-09 發文，距今約八個月；輸出品質是作者自述。</p><section class="rel"><h2>延伸閱讀</h2><p class="sub">以下是別篇的內容，和這篇的重點分開看。</p><ul><li><span class="rl">補充</span><a href="2026-11-21-h7.html">2026-11-03-讀paper方法與聰明用AI</a><span class="why">另一種用 AI 協助讀論文的做法</span></li><li><span class="rl">對照</span><a href="2026-11-10-h4.html">用 Claude 做 Obsidian 文獻地圖：引用關係加 OpenAlex 推薦</a><span class="why">用 Claude 做文獻地圖，和 Gemini 做筆記圖各有側重</span></li></ul></section><p class="src">原筆記：2026-11-14-Gemini學術筆記Gems-論文一頁一張筆記圖　<a href="obsidian://open?vault=%E7%9F%A5%E8%AD%98%E5%BA%AB&amp;file=%E5%B7%B2%E7%B5%B1%E6%95%B4/2026-11-14/2026-11-14-Gemini%E5%AD%B8%E8%A1%93%E7%AD%86%E8%A8%98Gems-%E8%AB%96%E6%96%87%E4%B8%80%E9%A0%81%E4%B8%80%E5%BC%B5%E7%AD%86%E8%A8%98%E5%9C%96" style="border-bottom:1.5px solid var(--hl)">在 Obsidian 打開</a></p></article>
+<div class="pn"><a href="2026-12-02-h10.html" style="border-bottom:1.5px solid var(--hl)">← 上一則</a><a href="2026-12-02-h12.html" style="border-bottom:1.5px solid var(--hl)">下一則 →</a></div></main>
+<footer class="wrap">今日草稿 ・ 內容整理自你的知識庫筆記，出處與細節都留在原筆記</footer>
+<script src="../站台/theme.js"></script>
+</body>
+</html>
