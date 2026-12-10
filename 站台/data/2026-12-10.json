@@ -1,0 +1,315 @@
+{
+ "one_line": "環境會慢慢塑形，不要高估自己的自律",
+ "deep": [
+  {
+   "topic": "AI 協作與治理",
+   "title": "LLM 能直接讀寫神經網絡權重：Weight-Space Programming 的八個實驗",
+   "summary": "一篇實驗文章說，最新的大模型能像讀程式碼一樣讀懂神經網絡的權重，甚至只改 0.016% 的數字，就把小模型的數學分數從 7.9% 拉到 48.1%。重點在前提：被修好的是重複迴圈，不是變聰明；也有失敗的實驗。",
+   "hint": "",
+   "tags": [
+    "AI",
+    "研究"
+   ],
+   "note": "已統整/2026-11-04/2026-11-04-LLM直接讀寫神經網絡權重-Weight-Space-Programming.md",
+   "is_new": false,
+   "body_html": "<p>神經網絡裡有幾萬、幾百萬個浮點數（權重），過去大家都當它是看不懂的黑盒子，只能靠訓練去調。2026 年 11 月，一篇叫〈Sparks of Weight-Space Programming〉的實驗文章指出：最新的前沿大模型，似乎能像讀程式碼一樣直接讀懂權重，甚至手動改幾個數字就修好問題。Threads 帳號 @dustin_gmat 推薦了這篇文章，並把它解讀成「訓練的做法可能會改變」。</p><figure class=\"diagram\"><svg viewBox=\"0 0 720 330\"><rect class=\"dg-box\" x=\"110\" y=\"10\" width=\"500\" height=\"44\" rx=\"8\"/><text class=\"dg-tb\" x=\"360.0\" y=\"37.0\" text-anchor=\"middle\">Weight-Space Programming：把權重當成程式來讀、來寫</text><line class=\"dg-line\" x1=\"360\" y1=\"54\" x2=\"360\" y2=\"70\"/><line class=\"dg-line\" x1=\"125\" y1=\"70\" x2=\"595\" y2=\"70\"/><line class=\"dg-line\" x1=\"125\" y1=\"70\" x2=\"125\" y2=\"86\"/><line class=\"dg-line\" x1=\"360\" y1=\"70\" x2=\"360\" y2=\"86\"/><line class=\"dg-line\" x1=\"595\" y1=\"70\" x2=\"595\" y2=\"86\"/><rect class=\"dg-box\" x=\"10\" y=\"86\" width=\"230\" height=\"110\" rx=\"8\"/><text class=\"dg-t\" x=\"125.0\" y=\"119\" text-anchor=\"middle\">讀</text><text class=\"dg-t\" x=\"125.0\" y=\"141\" text-anchor=\"middle\">只看原始權重</text><text class=\"dg-t\" x=\"125.0\" y=\"163\" text-anchor=\"middle\">猜出網絡學了什麼</text><rect class=\"dg-hl\" x=\"245\" y=\"86\" width=\"230\" height=\"110\" rx=\"8\"/><text class=\"dg-ths\" x=\"360.0\" y=\"119\" text-anchor=\"middle\">寫</text><text class=\"dg-ths\" x=\"360.0\" y=\"141\" text-anchor=\"middle\">從零寫出小網絡</text><text class=\"dg-ths\" x=\"360.0\" y=\"163\" text-anchor=\"middle\">不訓練、不看環境回饋</text><rect class=\"dg-box\" x=\"480\" y=\"86\" width=\"230\" height=\"110\" rx=\"8\"/><text class=\"dg-t\" x=\"595.0\" y=\"119\" text-anchor=\"middle\">改</text><text class=\"dg-t\" x=\"595.0\" y=\"141\" text-anchor=\"middle\">只動 0.016% 權重</text><text class=\"dg-t\" x=\"595.0\" y=\"163\" text-anchor=\"middle\">修好一個具體毛病</text><rect class=\"dg-box\" x=\"10\" y=\"216\" width=\"700\" height=\"90\" rx=\"8\"/><text class=\"dg-tb\" x=\"360.0\" y=\"266.0\" text-anchor=\"middle\">作者自己的定位：不是一套新方法，而是一個概念加八個「火花」實驗</text></svg><figcaption>三種能力，八個實驗</figcaption></figure><h2>原文在說什麼</h2><p>作者群（Rikiya Takehi 等四人，2026-11-02 發表）說，這個概念叫 Weight-Space Programming：把權重當成一份程式，由大模型閱讀、推理，再改寫。他們用的是一款稱為 GPT-6 Astra 的模型，有時配合 Python 工具，有時只給它看原始數字。作者也明講這不是「一個方法」，而是一個新概念的名字；八個實驗只是「火花」，用來說明模型開始有這種能力，而且目前仍受限於上下文長度與工具效率。</p><h2>八個實驗的重點</h2><ol><li><strong>認遊戲</strong>：只看 17,253 個權重、不給工具，四款遊戲（Breakout、Pong、Pac-Man、Freeway）全部認對。</li><li><strong>認形狀</strong>：判斷擴散模型會生成什麼形狀，找得出形狀，但把實心的畫成輪廓。</li><li><strong>認語言</strong>：只給 7.16M 參數模型的中間幾層，要判斷訓練用的語言與注意力頭的功能，三種語言都答對。</li><li><strong>修車子</strong>：一個卡在斜坡上的車輛策略，改了 3.5% 的權重，成功率到 100%。</li><li><strong>從零寫網絡</strong>：不訓練、不用工具，寫出玩 MinAtar Breakout 的網絡，得分 517.4；對照組 PPO 訓練了 5 億步，只有 25.3。</li><li><strong>九路圍棋</strong>：1.48M 權重，給一個 Python 沙盒，勝過同樣大小的 PPO 對手。</li><li><strong>找出諂媚的模型</strong>：只看權重，四次都失敗；允許看注意力模式後才答對。這是文中少數明確的失敗。</li><li><strong>讓小模型數學變好</strong>：見下一段。</li></ol><h2>最吸睛的數字：48.1%</h2><p>Astra 在 Qwen3.5-0.8B 的第 15、19 層找到造成「重複迴圈」的方向，改了 131,072 個權重，約佔 0.016%。MATH-500 的分數隨前向傳播的次數變化：基準 7.9%，10 次 12.3%，25 次 14.1%，50 次 48.1%。GSM8K 從 13.8% 到 67.1%，IFEval 從 21.0% 到 62.3%，碰到字數上限的比例從 93.0% 降到 33.1%。</p><p>但作者自己也說，這不等於「模型變會數學」：被修好的是迴圈，讓模型能把本來就會的答案寫完。換成很少迴圈的 Gemma 3 270M，Astra 就改不動，MATH-500 只從 6.8% 到最多 7.7%，大約一個百分點。讀這類數字時，前提比數字本身重要。</p><h2>貼文作者的兩個推測，要分開看</h2><ul><li><strong>「訓練的做法可能會改變」</strong>：原文最後的「接下來呢」只是展望，列出不靠評測的審計、零資料調整能力、模型合併等可能，沒有說已經做到。</li><li><strong>「大公司內部可能早就在做遞迴自我改進」</strong>：原文只把它列為未來可能的應用，沒有說誰已經在做，這句是貼文作者的猜測。</li></ul><p>另外，作者回應質疑時承認，拿 PPO 當對手並不是公平比賽，只是用來標示「零經驗能走多遠」；也沒有和人類的可解釋性研究者比較。作者在 11 月 12 日補充，已有人復現並延伸（Hugging Face 示範頁、Simon Willison 的文章、兩個 GitHub 專案），這些是從原文連結得知，我沒有逐一打開。</p><h2>為什麼值得讀</h2><p>即使你不做模型，也可以拿它練習一種讀法：看到驚人的結果，先找「這個結果成立的前提」。這篇文章把前提寫得很清楚（哪些有工具、哪些沒有、哪些失敗），讀者很容易區分「原作者說的」與「轉述的人加上去的」。</p><h2>這對一般讀者的意義</h2><p>這篇文章不需要你懂深度學習才有收穫。它示範了一種新的合作方式：不是只問模型「答案是什麼」，而是讓它去檢查一個你自己看不懂的東西，例如一大串數字，再用它的推理把問題指出來、動手修好。對多數人來說，這個能力離日常還很遠，目前連作者也承認受限於上下文長度與工具效率；但把「黑盒子可以被讀懂」這個想法先放在心裡，之後看到相關新聞時就比較容易判斷哪些是進展、哪些只是包裝。</p><h2>可以怎麼用</h2><p>今天挑一則你最近看到的 AI 新聞，找出它最大的一個數字，再回頭找出一句話：這個數字是在什麼條件下量出來的？寫下來，三分鐘就夠。</p><p class=\"src\">來源與備註：Threads @dustin_gmat（2026-11-04 收藏）所推薦的文章 Sparks of Weight-Space Programming（作者 Rikiya Takehi、Jayden Teoh、Alex Zhang、Omar Khattab，2026-11-02）；數字取自文章全文，作者單位與實驗能否被獨立復現，這裡沒有進一步確認。</p>",
+   "ai_cmd": null,
+   "label": "　舊文 11/04",
+   "related": [
+    {
+     "title": "2026-11-03-讀paper方法與聰明用AI",
+     "ref": "2026-11-21-h7",
+     "note": "已統整/2026-11-03/2026-11-03-讀paper方法與聰明用AI.md",
+     "relation": "補充",
+     "why": "想讀懂這類技術論文，可搭配讀 paper 的方法"
+    },
+    {
+     "title": "Thorsten Ball：和 AI agent 共事的十五條做法，最大的改變是「要證據」",
+     "ref": "2026-11-13-d1",
+     "note": "已統整/2026-11-12/2026-11-12-Thorsten-Ball-How-I-work-with-Agents-十五條做法.md",
+     "relation": "補充",
+     "why": "實驗結果要看證據，與 AI 共事也一樣要證據"
+    }
+   ]
+  },
+  {
+   "topic": "個人系統與工具",
+   "title": "Obsidian Web Clipper：把網頁剪成筆記，還能接 AI 翻譯與摘要",
+   "summary": "部落格作者介紹 Obsidian 官方的免費網頁剪輯外掛：存成本機 markdown、可依網址套用不同範本，並能用「解譯器」接 AI 模型，自動把標題翻成繁體中文或寫摘要。不用 AI 也能用，設定到第二步就夠。文章寫於 2025 年 4 月，畫面可能已改版。",
+   "hint": "",
+   "tags": [
+    "Obsidian",
+    "網頁剪輯",
+    "工具"
+   ],
+   "note": "已統整/2026-11-08/2026-11-08-ObsidianWebClipper-最強大的AI網頁剪輯工具.md",
+   "is_new": false,
+   "body_html": "<p>你看到一篇好文章，想存進筆記，大多數人的做法是複製貼上，圖片掉了、排版亂了、來源也忘了記。部落格 MUKI space*（2025-04-08）介紹了 Obsidian 官方的 Web Clipper，一個免費的剪輯外掛，作者原本用 Readwise Highlighter，覺得客製化不夠，才改用它。文章標題寫「可能是現今最強大的 AI 網頁剪輯工具」，這是作者的個人感受，不過它確實把剪輯這件事做得很完整。</p><figure class=\"diagram\"><svg viewBox=\"0 0 720 330\"><rect class=\"dg-box\" x=\"110\" y=\"10\" width=\"500\" height=\"44\" rx=\"8\"/><text class=\"dg-tb\" x=\"360.0\" y=\"37.0\" text-anchor=\"middle\">Web Clipper：從網頁到筆記的三步</text><line class=\"dg-line\" x1=\"360\" y1=\"54\" x2=\"360\" y2=\"70\"/><line class=\"dg-line\" x1=\"125\" y1=\"70\" x2=\"595\" y2=\"70\"/><line class=\"dg-line\" x1=\"125\" y1=\"70\" x2=\"125\" y2=\"86\"/><line class=\"dg-line\" x1=\"360\" y1=\"70\" x2=\"360\" y2=\"86\"/><line class=\"dg-line\" x1=\"595\" y1=\"70\" x2=\"595\" y2=\"86\"/><rect class=\"dg-box\" x=\"10\" y=\"86\" width=\"230\" height=\"110\" rx=\"8\"/><text class=\"dg-t\" x=\"125.0\" y=\"119\" text-anchor=\"middle\">1 安裝與設定</text><text class=\"dg-t\" x=\"125.0\" y=\"141\" text-anchor=\"middle\">裝外掛、語言改繁中</text><text class=\"dg-t\" x=\"125.0\" y=\"163\" text-anchor=\"middle\">填「筆記位置」資料夾</text><rect class=\"dg-box\" x=\"245\" y=\"86\" width=\"230\" height=\"110\" rx=\"8\"/><text class=\"dg-t\" x=\"360.0\" y=\"119\" text-anchor=\"middle\">2 剪下與預覽</text><text class=\"dg-t\" x=\"360.0\" y=\"141\" text-anchor=\"middle\">按外掛先預覽</text><text class=\"dg-t\" x=\"360.0\" y=\"163\" text-anchor=\"middle\">確認再存成 markdown</text><rect class=\"dg-hl\" x=\"480\" y=\"86\" width=\"230\" height=\"110\" rx=\"8\"/><text class=\"dg-ths\" x=\"595.0\" y=\"119\" text-anchor=\"middle\">3 進階：AI 與範本</text><text class=\"dg-ths\" x=\"595.0\" y=\"141\" text-anchor=\"middle\">解譯器接 AI 模型</text><text class=\"dg-ths\" x=\"595.0\" y=\"163\" text-anchor=\"middle\">依網域套不同範本</text><rect class=\"dg-box\" x=\"10\" y=\"216\" width=\"700\" height=\"90\" rx=\"8\"/><text class=\"dg-tb\" x=\"360.0\" y=\"266.0\" text-anchor=\"middle\">不用 AI，做到第二步就夠；要自動翻譯或摘要才需要第三步</text></svg><figcaption>基本功能免費，AI 部分需要自備模型金鑰</figcaption></figure><h2>它有什麼特色</h2><ul><li><strong>檔案在自己手上</strong>：全部存成 markdown，放在本機資料夾，不綁特定服務。</li><li><strong>版面完整</strong>：圖片、影片、表格、引用與註腳都能抓；也支援高亮。</li><li><strong>專屬處理</strong>：對 YouTube、Twitter、Podcast、食譜、電影、書籍等頁面有特別的版型。</li><li><strong>自訂範本與提示</strong>：可以設定 AI 提示，替每次剪下的內容加工。</li></ul><h2>安裝與基本設定</h2><ol><li><strong>安裝外掛</strong>：Chrome 到外掛商店搜尋 Obsidian Web Clipper；其他常用的上網軟體到官網選擇。</li><li><strong>設定語言</strong>：對外掛按右鍵進「選項」，語言改成繁體中文。</li><li><strong>設定存放位置</strong>：點開預設（Default）範本，找到「筆記位置」，填入想存的資料夾；預設是 Clippings，也接受中文名稱。</li></ol><p>如果只是單純剪網頁、不用 AI，到這裡就完成了。按下外掛會先給你預覽，再決定要不要存。作者還提到，剪 YouTube 時資訊相當完整；用沉浸式翻譯的人，翻譯內容也能一起剪進來。</p><h2>用 AI 自動翻譯與摘要</h2><p>這一段是文章最吸引人的地方。步驟大致是：</p><ol><li><strong>接上 AI</strong>：在「解譯器」按「新增提供者」，內建很多常見服務，作者用的是 Google Gemini，需要自己的 API 金鑰；也能自訂來接本機的 AI。再新增要用的模型。</li><li><strong>在變數裡直接下指令</strong>：原本的標題變數是 {{title}}，可以改成 {{\"return title into Traditional Chinese\"}}，剪英文頁面時標題就會自動變成繁體中文。</li><li><strong>自動摘要</strong>：在內容欄放上 {{\"summary the content and return in Traditional Chinese\"}}，再接上 {{content}}，每篇文章前面就多一段繁體中文摘要。</li></ol><p>其他可用的變數，可以到 Obsidian 官方說明文件查。有一點要自己留意：開了 AI 解譯器，頁面內容會被送到你選的模型供應商，涉及隱私或版權的內容要先想過。</p><h2>更多範本</h2><p>Web Clipper 能依網址（網域）自動套用不同範本，所以網路上有人整理了現成的。作者列了兩處：</p><ul><li><strong>kepano/clipper-templates</strong>：Arxiv、Goodreads、Google Maps、IMDB、Letterboxd、Redfin、Wikipedia、YouTube。</li><li><strong>obsidian-community/web-clipper-templates</strong>：社群共同維護，歡迎提交自己的範本。</li></ul><h2>讀的時候要注意</h2><ul><li>文章寫於 2025 年 4 月，已超過半年，設定畫面與功能名稱可能已改版，照做前先對照自己看到的畫面。</li><li>「最強大」是作者的說法；Readwise 五月到期等個人情況也只是他的經驗。</li><li>原頁面有廣告區塊，與工具本身無關。</li></ul><h2>一個實用的小提醒</h2><p>剪下來的筆記建議固定放進同一個收件資料夾，再定期整理；否則外掛越好用，資料夾越容易堆成一座沒人看的山。剪輯只是收集的第一步，之後有沒有回來讀、寫下自己的想法，才決定它是不是真的變成知識。</p><h2>它適合誰</h2><p>如果你常在手機或電腦上讀到想留著的文章，又希望資料留在自己的資料夾，而不是某個服務的帳號裡，這個工具很合適；它的設定項目多，但可以分階段學：先能剪，再整理資料夾，最後才碰範本與 AI。如果你習慣的是「一鍵存到雲端書籤」，那它會多一點手續，換來的是格式完整、之後能被任何軟體讀取的檔案。</p><p>作者原本用的 Readwise Highlighter 偏向「標出重點」，Web Clipper 則偏向「把整頁帶回家再加工」，兩者重點不同，不一定要二選一。</p><h2>可以怎麼用</h2><p>如果你已經用 Obsidian，今天只做一件事：打開 Web Clipper 的預設範本，確認「筆記位置」是不是你想要的資料夾。其他設定等你剪過十篇、發現哪裡不順再調，不用一次設完。</p><p class=\"src\">來源與備註：部落格 MUKI space*，〈Obsidian Web Clipper 可能是現今最強大的 AI 網頁剪輯工具〉，2025-04-08；Web Clipper 為 Obsidian 官方的免費外掛，這點已與官方資料對照；文中 9 張設定畫面截圖沒有逐張讀，內容與文字說明相符。</p>",
+   "ai_cmd": null,
+   "label": "　舊文 11/08",
+   "related": [
+    {
+     "title": "2026-11-08-研究者的數位基礎建設-Obsidian-Notion-GitHub",
+     "ref": null,
+     "note": "已統整/2026-11-08/2026-11-08-研究者的數位基礎建設-Obsidian-Notion-GitHub.md",
+     "relation": "補充",
+     "why": "剪下來的筆記，怎麼放進整套知識管理系統"
+    },
+    {
+     "title": "Obsidian 執行長把自己的第二大腦免費放上 GitHub，四個值得抄的做法",
+     "ref": "2026-11-11-h2",
+     "note": "已統整/2026-11-10/2026-11-10-Obsidian執行長kepano的第二大腦範本-四個值得抄的做法-good_job_ai.md",
+     "relation": "補充",
+     "why": "看 Obsidian 執行長怎麼整理自己的筆記庫"
+    },
+    {
+     "title": "把 Obsidian 當 AI 的長期記憶：Codex＋Hermes 第二大腦做法",
+     "ref": "2026-11-15-d1",
+     "note": "已統整/2026-11-14/2026-11-14-Obsidian接AI-Agent-Codex加Hermes當第二大腦.md",
+     "relation": "接續",
+     "why": "剪好的筆記，接著可以當 AI 的長期記憶"
+    }
+   ]
+  }
+ ],
+ "headlines": [
+  {
+   "topic": "學習與研究",
+   "title": "如何問好問題：要靠不同認知的人與反面意見",
+   "quote": "你問得出的問題，大小就是你見過的世界",
+   "action": "今天找一個想法跟你不同的人，問他「你怎麼看」",
+   "blurb": "好問題常來自跟你認知不同、又肯直說的人。聽過反面、吃進去，它就變成你理解的一部分，想得就會越來越完整。",
+   "note": "已統整/2026-11-06/2026-11-06-如何問好問題-王啟樺.md",
+   "is_new": false,
+   "body_html": "<p>我們常以為問不出好問題是「不夠聰明」，其實是看過、想過、聽過的東西太少。Threads 作者 @chihua.wang.3 在貼文裡談他怎麼練問題：不能只靠自己，要靠跟自己認知不同的人交流。</p><figure class=\"diagram\"><svg viewBox=\"0 0 720 250\"><rect class=\"dg-box\" x=\"10\" y=\"10\" width=\"330\" height=\"50\" rx=\"8\"/><text class=\"dg-tb\" x=\"175.0\" y=\"40.0\" text-anchor=\"middle\">只靠自己整理</text><rect class=\"dg-hl\" x=\"380\" y=\"10\" width=\"330\" height=\"50\" rx=\"8\"/><text class=\"dg-ths\" x=\"545.0\" y=\"40.0\" text-anchor=\"middle\">找不同認知的人</text><rect class=\"dg-box\" x=\"10\" y=\"72\" width=\"330\" height=\"50\" rx=\"8\"/><text class=\"dg-t\" x=\"175.0\" y=\"102.0\" text-anchor=\"middle\">整理成一套自洽的理解</text><rect class=\"dg-box\" x=\"380\" y=\"72\" width=\"330\" height=\"50\" rx=\"8\"/><text class=\"dg-t\" x=\"545.0\" y=\"102.0\" text-anchor=\"middle\">發現「原來還有人這樣想」</text><rect class=\"dg-box\" x=\"10\" y=\"134\" width=\"330\" height=\"50\" rx=\"8\"/><text class=\"dg-t\" x=\"175.0\" y=\"164.0\" text-anchor=\"middle\">覺得一切都有道理，看不到缺口</text><rect class=\"dg-box\" x=\"380\" y=\"134\" width=\"330\" height=\"50\" rx=\"8\"/><text class=\"dg-t\" x=\"545.0\" y=\"164.0\" text-anchor=\"middle\">點出你沒講清楚、沒回答的地方</text></svg><figcaption>兩條路對照：自洽 vs 被補上缺口</figcaption></figure><h2>作者的幾個觀點</h2><ul><li><strong>問好問題是要持續鍛鍊的技術</strong>，對研究人員尤其如此。</li><li><strong>我們能問的問題，受限於以前看過、想過、聽過的東西</strong>。我們把聽懂的整理成對世界的理解，最後會走到「自洽」，覺得好像一切都有道理，也就看不到缺口。</li><li><strong>好問題常出現在跟「認知狀態不同」的人交流時</strong>，而且對方願意直接說出他怎麼想。</li><li><strong>作者喜歡直接找教授討論題目</strong>：好的教授累積多年經驗、表達精準，會直接點出你哪裡講不清楚，或說「你講的都有道理，但沒有回答什麼問題，應該從這個面向再想想看」。</li><li><strong>想得完整，常常就是正面加反面</strong>。聽過反面並內化後，它會變成你的理解，又變回你的正面；持續收集不同的反面，就會越來越全面。</li></ul><p>貼文下方有一位網友也認同：我們只能問出「認知內」的問題，願意聽不同想法的人，才有機會接收到新的觀點。</p><h2>可以怎麼用</h2><p>下次想到一個自己很滿意的想法，找一位立場不同的朋友，只問一句：「這裡你覺得哪裡講不通？」然後先聽完，不急著回。</p><p class=\"src\">來源與備註：@chihua.wang.3，Threads，2026-11-05 發文；全文是作者個人經驗，沒有引用研究，「反面意見會變成自己的理解」部分未查到出處。</p>",
+   "ai_cmd": null,
+   "label": "　舊文 11/06",
+   "related": [
+    {
+     "title": "研究生怎麼讀文獻：先讀出作者在跟誰吵架",
+     "ref": "2026-11-12-h5",
+     "note": "已統整/2026-11-08/2026-11-08-研究生怎麼讀文獻與報告指定閱讀-先讀出作者在跟誰吵架.md",
+     "relation": "補充",
+     "why": "讀出作者在跟誰吵架，也是在找不同的聲音"
+    },
+    {
+     "title": "花一個月學這 6 個主題，讓思考更有根據",
+     "ref": "2026-11-15-h2",
+     "note": "已統整/2026-11-14/2026-11-14-花一個月學6個主題-賽局認知偏誤哲學制度藝術史統計.md",
+     "relation": "接續",
+     "why": "問好問題之後，補足思考根基的六個主題"
+    }
+   ]
+  },
+  {
+   "topic": "人生方向與故事",
+   "title": "新公司成長受限，該留還是離開",
+   "quote": "環境會慢慢塑形，不要高估自己的自律",
+   "action": "今天寫下：三年後每天早上醒來，我想過什麼樣的生活",
+   "blurb": "新公司薪水較低、事情更雜、沒人能討論，成長卡住。留言兩派：趁早離開，或當練功場。取決於你要向上學習，還是安穩加影響力。",
+   "note": "已統整/2026-11-15/2026-11-15-新公司成長受限-該留還是離開-moomin_9910-留言串.md",
+   "is_new": false,
+   "body_html": "<p>Threads 上有人入職新公司五個多月，覺得組織混沌、權責模糊，薪水比上一份低，卻要花更多心力跨部門推動。高層要求不高、同事也好相處，但缺少能討論、能挑戰觀點的前輩，連策略審查機制都得自己建。問題是：該留下來安逸工作，還是趁還有選擇時離開？作者補充，前兩份工作都沒滿一年，想這份待久一點，又怕待太久失去競爭力。</p><figure class=\"diagram\"><svg viewBox=\"0 0 720 260\"><rect class=\"dg-box\" x=\"220\" y=\"10\" width=\"280\" height=\"44\" rx=\"8\"/><text class=\"dg-tb\" x=\"360.0\" y=\"37.0\" text-anchor=\"middle\">留還是走？</text><line class=\"dg-line\" x1=\"360\" y1=\"54\" x2=\"360\" y2=\"70\"/><line class=\"dg-line\" x1=\"170\" y1=\"70\" x2=\"550\" y2=\"70\"/><line class=\"dg-line\" x1=\"170\" y1=\"70\" x2=\"170\" y2=\"86\"/><line class=\"dg-line\" x1=\"550\" y1=\"70\" x2=\"550\" y2=\"86\"/><rect class=\"dg-box\" x=\"10\" y=\"86\" width=\"320\" height=\"100\" rx=\"8\"/><text class=\"dg-t\" x=\"170.0\" y=\"108.0\" text-anchor=\"middle\">建議離開</text><text class=\"dg-t\" x=\"170.0\" y=\"130.0\" text-anchor=\"middle\">環境潛移默化</text><text class=\"dg-t\" x=\"170.0\" y=\"152.0\" text-anchor=\"middle\">現在還沒有家庭牽絆</text><text class=\"dg-t\" x=\"170.0\" y=\"174.0\" text-anchor=\"middle\">問自己 3～5 年後想過什麼日子</text><rect class=\"dg-hl\" x=\"390\" y=\"86\" width=\"320\" height=\"100\" rx=\"8\"/><text class=\"dg-ths\" x=\"550.0\" y=\"108.0\" text-anchor=\"middle\">建議留下練功</text><text class=\"dg-ths\" x=\"550.0\" y=\"130.0\" text-anchor=\"middle\">從頭建立機制也是成長</text><text class=\"dg-ths\" x=\"550.0\" y=\"152.0\" text-anchor=\"middle\">推動溝通、找資源很值錢</text><text class=\"dg-ths\" x=\"550.0\" y=\"174.0\" text-anchor=\"middle\">靠自我驅動</text><rect class=\"dg-box\" x=\"10\" y=\"200\" width=\"700\" height=\"50\" rx=\"8\"/><text class=\"dg-tb\" x=\"360.0\" y=\"230.0\" text-anchor=\"middle\">關鍵：你要的是「向上學習」，還是「安穩加影響力」</text></svg><figcaption>留言大致分成兩派</figcaption></figure><h2>大家怎麼建議</h2><h3>建議離開</h3><ul><li>環境會潛移默化，久了就安逸、趨於同類，不要高估自己的自律。</li><li>無法成長的環境，對有自我要求的人很難久待，不是自己走就是被逼走。</li><li>趁還沒有家庭等限制，先想下一階段要追求什麼並安排面試；問自己「未來 3～5 年每天早上睜開眼，還想過這種生活嗎」。</li></ul><h3>建議留下並當練功場</h3><ul><li>從頭建立機制、當領頭羊改變環境，是更大的成長，只是動力要靠自己。</li><li>跨部門溝通、找資源、推動組織改變，在外商、更高職位與創業時都很重要。</li><li>有人說前輩把「我說什麼都沒人挑戰」當成建立自己制度的契機，後來連續升到高階。不是只有專業深度才叫成長。</li></ul><h3>提醒風險與先看清自己</h3><ul><li>組織混亂常有深層原因；若多數人要的方向跟你不同，推動改變可能耗盡自己。若牽涉辦公室政治、被針對則另當別論。</li><li>有人回頭想：是不是自己沒搞清楚到底要什麼，高壓高薪嫌累、低壓低薪又嫌無聊，反覆跳。</li><li>也有人點出，心理還停留在過去榮景，會讓低薪工作也待不下去。</li></ul><h2>可以怎麼用</h2><p>拿一張紙，左邊寫「我想從這份工作學到的三件事」，右邊寫「現在學到幾件」。數字會比感覺誠實。</p><p class=\"src\">來源與備註：Threads 提問串，@moomin_9910 於 2026-11-14 發文；留言皆為匿名個人經驗，沒有統計依據。</p>",
+   "ai_cmd": null,
+   "label": "　舊文 11/15",
+   "related": [
+    {
+     "title": "2026-11-14-外商存活兩大技能-Personal-branding與Stakeholder-management",
+     "ref": "2026-11-18-h9",
+     "note": "已統整/2026-11-14/2026-11-14-外商存活兩大技能-Personal-branding與Stakeholder-management.md",
+     "relation": "補充",
+     "why": "新環境站穩腳步的另一種做法"
+    },
+    {
+     "title": "找到一種符合內心意願的生活方式",
+     "ref": "2026-11-16-h3",
+     "note": "已統整/2026-11-15/2026-11-15-找到符合內心意願的生活方式-f.1oo1z.md",
+     "relation": "接續",
+     "why": "去留之外，也想想自己要的生活方式"
+    }
+   ]
+  },
+  {
+   "topic": "社會與商業",
+   "title": "店家邀部落客合作，先要報價單與洞察報告過分嗎",
+   "quote": "花錢之前，先問怎麼知道錢花到哪",
+   "action": "今天列出一筆你最近花的推廣或訂閱費，寫下你怎麼知道它有用",
+   "blurb": "要報價單與近期洞察不過分；更要緊的是事後能追蹤，專屬連結、折扣碼、貼文保存期限都先講好，別只憑感覺。",
+   "note": "已統整/2026-11-13/2026-11-13-店家邀旅遊部落客合作前先要報價單與洞察報告.md",
+   "is_new": false,
+   "body_html": "<p>一位店家收到旅遊部落客的推廣邀請，問：直接請對方提供報價單與最近 5～10 篇貼文的洞察報告，會不會太過分？理由是同一筆預算也能自己下廣告，總要先看平常的觸及與互動，才判斷錢花在哪裡比較值。</p><figure class=\"diagram\"><svg viewBox=\"0 0 720 150\"><rect class=\"dg-box\" x=\"10\" y=\"20\" width=\"320\" height=\"100\" rx=\"8\"/><text class=\"dg-t\" x=\"170.0\" y=\"53.0\" text-anchor=\"middle\">合作前要看</text><text class=\"dg-t\" x=\"170.0\" y=\"75.0\" text-anchor=\"middle\">報價單</text><text class=\"dg-t\" x=\"170.0\" y=\"97.0\" text-anchor=\"middle\">近 5～10 篇貼文的觸及與互動</text><rect class=\"dg-hl\" x=\"390\" y=\"20\" width=\"320\" height=\"100\" rx=\"8\"/><text class=\"dg-ths\" x=\"550.0\" y=\"53.0\" text-anchor=\"middle\">更要緊的是事後能追蹤</text><text class=\"dg-ths\" x=\"550.0\" y=\"75.0\" text-anchor=\"middle\">專屬連結或折扣碼</text><text class=\"dg-ths\" x=\"550.0\" y=\"97.0\" text-anchor=\"middle\">貼文保存期限、能不能改文案</text></svg><figcaption>合作前看數據，合作後看追蹤</figcaption></figure><h2>留言裡的兩種做法</h2><ul><li><strong>報價單與洞察報告都可以要</strong>：真正該看的是「能不能追蹤」。事後分不出是誰帶來的生意，就只能憑感覺。</li><li><strong>用 AI 評估部落客的文章</strong>：有留言者給了一段提示詞，請 AI 扮演 SEO 與 AI 搜尋優化專家，評三件事：①區域搜尋價值（文章是否有明確地標與店家資訊）；②傳統 SEO 權重與長尾效應（平台權重、標題結構）；③AI 搜尋推薦潛力（有沒有事實數據、條列重點、客觀評分，容易被 AI 擷取引用）。最後請它給是否合作的結論。</li></ul><p>要留意：用 AI 評的是「文章」，看不到部落客在社群上的真實觸及，所以仍需要對方給洞察數據；這個做法的效果也沒有實際驗證。AI 自動回覆說「完全不會過分」，但那是泛泛的回答，不是業界實際經驗。</p><h2>可以怎麼用</h2><p>如果你也要請人合作，先寫一份三行清單：我想要什麼結果、怎麼算有成效、哪個數字三週後要回頭看。</p><p class=\"src\">來源與備註：Threads 提問串，店家於 2026-11-04 發文，留言為個人經驗與 AI 回覆；GEO 為近年用語，部分說法未查到出處。</p>",
+   "ai_cmd": null,
+   "label": "　舊文 11/13",
+   "related": [
+    {
+     "title": "打九折要多賣兩成多：損益兩平算給你看",
+     "ref": "2026-11-15-h5",
+     "note": "已統整/2026-11-14/2026-11-14-損益兩平計算-打九折要多賣兩成.md",
+     "relation": "補充",
+     "why": "報價與合作要算成本，損益算給你看"
+    }
+   ]
+  },
+  {
+   "topic": "心理與自我照顧",
+   "title": "煩卻講不出在煩什麼：Barrett 的 5 個詞",
+   "quote": "說得出三個詞的煩，比說不出的煩輕一點",
+   "action": "今天煩的時候，逼自己說出三個形容詞",
+   "blurb": "情緒是大腦做出來的，外面的事只是材料。用身體預算、內感受等五個詞，一層層檢查：睡夠沒、吃了沒、說得出更細的詞嗎。非專業意見。",
+   "note": "已統整/2026-11-15/2026-11-15-煩但講不出在煩什麼-五個詞-Barrett情緒是大腦做出來的.md",
+   "is_new": false,
+   "body_html": "<p>事情都做完了還是煩，卻講不出在煩什麼。Threads 作者 @xxpriscillaxuxx 讀了心理學家 Lisa Feldman Barrett 的《How Emotions Are Made》，挑出五個詞，幫你一層層看自己：核心是「情緒是你的大腦做出來的，外面的事是材料，不是情緒本身」。</p><figure class=\"diagram\"><svg viewBox=\"0 0 720 330\"><rect class=\"dg-box\" x=\"210\" y=\"10\" width=\"300\" height=\"40\" rx=\"8\"/><text class=\"dg-tb\" x=\"360.0\" y=\"35.0\" text-anchor=\"middle\">煩，要從哪一層下手？</text><line class=\"dg-line\" x1=\"360\" y1=\"50\" x2=\"360\" y2=\"66\"/><polygon class=\"dg-arrow\" points=\"354,66 366,66 360,76\"/><rect class=\"dg-box\" x=\"10\" y=\"80\" width=\"130\" height=\"110\" rx=\"8\"/><text class=\"dg-t\" x=\"75.0\" y=\"118.0\" text-anchor=\"middle\">1</text><text class=\"dg-t\" x=\"75.0\" y=\"140.0\" text-anchor=\"middle\">身體預算</text><text class=\"dg-t\" x=\"75.0\" y=\"162.0\" text-anchor=\"middle\">睡夠、吃了嗎</text><rect class=\"dg-box\" x=\"150\" y=\"80\" width=\"130\" height=\"110\" rx=\"8\"/><text class=\"dg-t\" x=\"215.0\" y=\"118.0\" text-anchor=\"middle\">2</text><text class=\"dg-t\" x=\"215.0\" y=\"140.0\" text-anchor=\"middle\">內感受</text><text class=\"dg-t\" x=\"215.0\" y=\"162.0\" text-anchor=\"middle\">身體訊號被你解讀成什麼</text><rect class=\"dg-box\" x=\"290\" y=\"80\" width=\"130\" height=\"110\" rx=\"8\"/><text class=\"dg-t\" x=\"355.0\" y=\"118.0\" text-anchor=\"middle\">3</text><text class=\"dg-t\" x=\"355.0\" y=\"140.0\" text-anchor=\"middle\">情感現實主義</text><text class=\"dg-t\" x=\"355.0\" y=\"162.0\" text-anchor=\"middle\">狀態改變你看到的</text><rect class=\"dg-box\" x=\"430\" y=\"80\" width=\"130\" height=\"110\" rx=\"8\"/><text class=\"dg-t\" x=\"495.0\" y=\"118.0\" text-anchor=\"middle\">4</text><text class=\"dg-t\" x=\"495.0\" y=\"140.0\" text-anchor=\"middle\">社會現實</text><text class=\"dg-t\" x=\"495.0\" y=\"162.0\" text-anchor=\"middle\">別人聽得懂你嗎</text><rect class=\"dg-hl\" x=\"570\" y=\"80\" width=\"140\" height=\"110\" rx=\"8\"/><text class=\"dg-ths\" x=\"640.0\" y=\"118.0\" text-anchor=\"middle\">5</text><text class=\"dg-ths\" x=\"640.0\" y=\"140.0\" text-anchor=\"middle\">情緒顆粒度</text><text class=\"dg-ths\" x=\"640.0\" y=\"162.0\" text-anchor=\"middle\">能說得比「煩」更細</text><rect class=\"dg-box\" x=\"10\" y=\"210\" width=\"700\" height=\"60\" rx=\"8\"/><text class=\"dg-tb\" x=\"360.0\" y=\"245.0\" text-anchor=\"middle\">五個詞順序由身體排到語言，作者自己排的</text></svg><figcaption>五層檢查</figcaption></figure><h2>五個詞，各一句話</h2><ol><li><strong>身體預算</strong>：大腦一直猜身體需要多少能量；睡不夠、沒吃飯，大腦就猜不準，煩有一部分從這裡開始。</li><li><strong>內感受</strong>：累、坐不住不是身體直接告訴你的，是大腦先猜再跟訊號比對；同一種感覺可以解讀成「我累了」或「我在焦慮」。有症狀請先看醫生。</li><li><strong>情感現實主義</strong>：狀態會改變你看到的東西。書中例子：天氣好時，大家給生活打的分數較高，下雨則較低；天氣沒改變生活，改變的是狀態。今天覺得什麼都不順，有一部分來自今天的狀態。</li><li><strong>社會現實</strong>：情緒的名字是大家一起定的，長在你跟別人的對話裡；你只說得出「我很煩」，身邊的人就不知道怎麼幫你。</li><li><strong>情緒顆粒度</strong>：能說出「焦慮、委屈、一點愧疚」，比只說「很煩」好得多；詞越多說得越準。</li></ol><h2>下次煩時，問自己五句</h2><ul><li>我睡夠了嗎、吃了嗎？</li><li>我身體現在的感覺，被我解讀成什麼？</li><li>今天的狀態，有沒有影響我看到的東西？</li><li>我說的話，身邊的人聽得懂嗎？</li><li>我能不能說得比「很煩」更細？</li></ul><p>作者提醒：這五個問題不能代替看病，也不會幫你解決事情；煩了很久沒好，就去找人談，別一個人一直想。「講不出在煩什麼」不代表你有問題，只是還沒有那個詞。</p><h2>可以怎麼用</h2><p>今天只做一件：下次說「好煩」時，補一句「具體來說是＿＿、＿＿、＿＿」，寫在手機備忘錄就好。</p><p class=\"src\">來源與備註：@xxpriscillaxuxx，Threads，2026-11-14 發文；這是讀書整理加自我練習，建構情緒理論在心理學界有支持也有爭議，天氣例子的原始研究貼文未註明。</p>",
+   "ai_cmd": null,
+   "label": "　舊文 11/15",
+   "related": [
+    {
+     "title": "情緒課筆記：情緒是大腦「建構」出來的，決策只能「滿足化」",
+     "ref": "2026-11-13-h7",
+     "note": "已統整/2026-11-04/2026-11-04-情緒課-情緒是大腦建構的與有限理性.md",
+     "relation": "補充",
+     "why": "同樣在講情緒是大腦建構出來的"
+    },
+    {
+     "title": "心理師教的八個對付反覆思考的小撇步",
+     "ref": "2026-11-14-h7",
+     "note": "已統整/2026-11-12-心理師的八個反覆思考小撇步-liubai.md",
+     "relation": "接續",
+     "why": "心煩反覆想時，可以試的具體小撇步"
+    }
+   ]
+  },
+  {
+   "topic": "表達與人際關係",
+   "title": "語言匱乏怎麼改善：七個表達力練習",
+   "quote": "你會的詞，就是你能表達的世界",
+   "action": "今晚寫三行日記，不用網路用語，把「好煩」說得更細",
+   "blurb": "說話越來越像在留言，久了就詞不達意。七個小練習：聽完講一次、抄好句、查近義詞、把情緒說細，新詞一週用三次。",
+   "note": "已統整/2026-11-12/2026-11-12-語言匱乏的改善-七個表達力練習與口才六件事-elsa.giver.md",
+   "is_new": false,
+   "body_html": "<p>身邊的人越來越像在留言，只剩「笑死」「好扯」。平常沒感覺，直到朋友哭著打給你、你只能說「沒事啦」；被請上台腦袋空白；面試只說得出「我肯學」。Threads 作者 @elsa.giver（婚禮主持培訓講師）把改善方法整理成七個練習，並補了主持人練口才的六件事。</p><figure class=\"diagram\"><svg viewBox=\"0 0 720 260\"><rect class=\"dg-box\" x=\"220\" y=\"10\" width=\"280\" height=\"44\" rx=\"8\"/><text class=\"dg-tb\" x=\"360.0\" y=\"37.0\" text-anchor=\"middle\">七個表達力練習</text><line class=\"dg-line\" x1=\"360\" y1=\"54\" x2=\"360\" y2=\"70\"/><line class=\"dg-line\" x1=\"70\" y1=\"70\" x2=\"650\" y2=\"70\"/><line class=\"dg-line\" x1=\"70\" y1=\"70\" x2=\"70\" y2=\"86\"/><line class=\"dg-line\" x1=\"215\" y1=\"70\" x2=\"215\" y2=\"86\"/><line class=\"dg-line\" x1=\"360\" y1=\"70\" x2=\"360\" y2=\"86\"/><line class=\"dg-line\" x1=\"505\" y1=\"70\" x2=\"505\" y2=\"86\"/><line class=\"dg-line\" x1=\"650\" y1=\"70\" x2=\"650\" y2=\"86\"/><rect class=\"dg-box\" x=\"10\" y=\"86\" width=\"130\" height=\"150\" rx=\"8\"/><text class=\"dg-t\" x=\"75.0\" y=\"122.0\" text-anchor=\"middle\">輸入</text><text class=\"dg-t\" x=\"75.0\" y=\"144.0\" text-anchor=\"middle\">聽 Podcast</text><text class=\"dg-t\" x=\"75.0\" y=\"166.0\" text-anchor=\"middle\">聽完講一次</text><text class=\"dg-t\" x=\"75.0\" y=\"188.0\" text-anchor=\"middle\">看紀錄片</text><text class=\"dg-t\" x=\"75.0\" y=\"210.0\" text-anchor=\"middle\">抄三句好句</text><rect class=\"dg-box\" x=\"150\" y=\"86\" width=\"130\" height=\"150\" rx=\"8\"/><text class=\"dg-t\" x=\"215.0\" y=\"122.0\" text-anchor=\"middle\">累積</text><text class=\"dg-t\" x=\"215.0\" y=\"144.0\" text-anchor=\"middle\">準備筆記本</text><text class=\"dg-t\" x=\"215.0\" y=\"166.0\" text-anchor=\"middle\">整句抄下來</text><text class=\"dg-t\" x=\"215.0\" y=\"188.0\" text-anchor=\"middle\">每週挑一詞</text><text class=\"dg-t\" x=\"215.0\" y=\"210.0\" text-anchor=\"middle\">用用看</text><rect class=\"dg-hl\" x=\"290\" y=\"86\" width=\"130\" height=\"150\" rx=\"8\"/><text class=\"dg-ths\" x=\"355.0\" y=\"122.0\" text-anchor=\"middle\">細緻化</text><text class=\"dg-ths\" x=\"355.0\" y=\"144.0\" text-anchor=\"middle\">一個詞查近義</text><text class=\"dg-ths\" x=\"355.0\" y=\"166.0\" text-anchor=\"middle\">把情緒說更細</text><text class=\"dg-ths\" x=\"355.0\" y=\"188.0\" text-anchor=\"middle\">（煩＝焦躁／</text><text class=\"dg-ths\" x=\"355.0\" y=\"210.0\" text-anchor=\"middle\">委屈／無奈）</text><rect class=\"dg-box\" x=\"430\" y=\"86\" width=\"130\" height=\"150\" rx=\"8\"/><text class=\"dg-t\" x=\"495.0\" y=\"144.0\" text-anchor=\"middle\">輸出</text><text class=\"dg-t\" x=\"495.0\" y=\"166.0\" text-anchor=\"middle\">每天寫三行</text><text class=\"dg-t\" x=\"495.0\" y=\"188.0\" text-anchor=\"middle\">不用網路用語</text><rect class=\"dg-box\" x=\"570\" y=\"86\" width=\"140\" height=\"150\" rx=\"8\"/><text class=\"dg-t\" x=\"640.0\" y=\"144.0\" text-anchor=\"middle\">固定</text><text class=\"dg-t\" x=\"640.0\" y=\"166.0\" text-anchor=\"middle\">新學的詞</text><text class=\"dg-t\" x=\"640.0\" y=\"188.0\" text-anchor=\"middle\">一週用三次</text></svg><figcaption>七個練習依用途分成五組</figcaption></figure><h2>七個練習</h2><ol><li>聽 Podcast，聽完用自己的話講一次。</li><li>看紀錄片，打開字幕邊看邊抄；只抄覺得講得好的句子，一部三句就夠，看完用這三句的詞講一段心得。</li><li>準備一本筆記本，有感覺的句子整句抄下來、圈出想學的詞，每週翻一次，挑一個詞用用看。</li><li>一個詞，查它的近義詞。</li><li>把情緒說得更細：「好煩」可能是焦躁、委屈或無奈。</li><li>每天寫三行，不用網路用語。例：「今天被念 好煩」改成「今天被主管當眾念了一頓 有點委屈」。</li><li>新學的詞，一週內用三次。</li></ol><h2>主持人練口才的六件事（作者回覆補充）</h2><ul><li>先聽懂再開口。</li><li>練的不是嘴，是邏輯：作者為了主持比賽把《奇葩說》全部追完，發現頂尖表達靠的是快速看穿問題核心、拆出別人沒想到的角度。</li><li>不急著討別人認同：講錯現場修正就好，溝通是交換想法，不是打分數。</li><li>一次只講三個重點。</li><li>關掉螢幕再說一遍，用自己的話說或寫下來。</li><li>說慢一點、留一點白：說完重點停 1～2 秒、壓低語調、用腹部發聲、語速放慢兩成。</li></ul><p>有網友留言「少看短影音、多看書即可」，作者回應推薦《奇葩說》。</p><h2>可以怎麼用</h2><p>今天找一個你常說的詞（例如「好煩」），查三個近義詞，睡前寫三行日記，把其中一個用進去。</p><p class=\"src\">來源與備註：@elsa.giver，Threads，2026-11-11 發文；內容為作者個人經驗，「語速放慢兩成」等建議沒有附研究出處。</p>",
+   "ai_cmd": null,
+   "label": "　舊文 11/12",
+   "related": [
+    {
+     "title": "2026-11-12-職場表達-口頭禪換說法與四步表達公式-singer.of.office",
+     "ref": "2026-11-13-h3",
+     "note": "已統整/2026-11-12/2026-11-12-職場表達-口頭禪換說法與四步表達公式-singer.of.office.md",
+     "relation": "補充",
+     "why": "把練習用在職場說話的具體換法"
+    },
+    {
+     "title": "說話更有魅力：連生活小事都說得有意思的五個講故事技巧",
+     "ref": "2026-11-10-h12",
+     "note": "已統整/2026-11-04/2026-11-04-說話更有魅力-五個講故事技巧.md",
+     "relation": "補充",
+     "why": "把生活小事說得有意思的講故事技巧"
+    },
+    {
+     "title": "提升表達能力：先整理思緒，再說話",
+     "ref": "2026-11-16-h11",
+     "note": "已統整/2026-11-07/2026-11-07-提升表達能力-整理思緒與邏輯框架.md",
+     "relation": "接續",
+     "why": "開口前先整理思緒，表達更清楚"
+    }
+   ]
+  },
+  {
+   "topic": "學習與研究",
+   "title": "忘記不等於白學：遺忘曲線與分散複習",
+   "quote": "忘掉的東西，其實留下了路，下次走得更快",
+   "action": "今天挑一件昨天學的東西，只花三分鐘重看一次",
+   "blurb": "遺忘曲線的百分比不是「忘了多少」，而是「再學能省多少時間」。與其短時間硬背，不如隔一段時間再複習。",
+   "note": "已統整/2026-11-24/2026-11-24-遺忘曲線與分散複習-injoy_mind.md",
+   "is_new": false,
+   "body_html": "<p>「昨天才學，今天就忘了」，是不是代表之前都白學？心理科普帳號「心裡享」說明：遺忘曲線常被誤讀，圖上的百分比不是忘記多少，而是「再次學習能省下多少時間」。</p><figure class=\"diagram\"><svg viewBox=\"0 0 720 330\"><rect class=\"dg-box\" x=\"10\" y=\"10\" width=\"700\" height=\"44\" rx=\"8\"/><text class=\"dg-tb\" x=\"360.0\" y=\"37.0\" text-anchor=\"middle\">Ebbinghaus（1885）：重新學習省下的時間</text><rect class=\"dg-box\" x=\"10\" y=\"66\" width=\"92\" height=\"70\" rx=\"8\"/><text class=\"dg-t\" x=\"56.0\" y=\"95.0\" text-anchor=\"middle\">20 分鐘</text><text class=\"dg-t\" x=\"56.0\" y=\"117.0\" text-anchor=\"middle\">58.2%</text><rect class=\"dg-box\" x=\"110\" y=\"66\" width=\"92\" height=\"70\" rx=\"8\"/><text class=\"dg-t\" x=\"156.0\" y=\"95.0\" text-anchor=\"middle\">1 小時</text><text class=\"dg-t\" x=\"156.0\" y=\"117.0\" text-anchor=\"middle\">44.2%</text><rect class=\"dg-box\" x=\"210\" y=\"66\" width=\"92\" height=\"70\" rx=\"8\"/><text class=\"dg-t\" x=\"256.0\" y=\"95.0\" text-anchor=\"middle\">9 小時</text><text class=\"dg-t\" x=\"256.0\" y=\"117.0\" text-anchor=\"middle\">35.8%</text><rect class=\"dg-hl\" x=\"310\" y=\"66\" width=\"92\" height=\"70\" rx=\"8\"/><text class=\"dg-ths\" x=\"356.0\" y=\"95.0\" text-anchor=\"middle\">1 天</text><text class=\"dg-ths\" x=\"356.0\" y=\"117.0\" text-anchor=\"middle\">33.7%</text><rect class=\"dg-box\" x=\"410\" y=\"66\" width=\"92\" height=\"70\" rx=\"8\"/><text class=\"dg-t\" x=\"456.0\" y=\"95.0\" text-anchor=\"middle\">2 天</text><text class=\"dg-t\" x=\"456.0\" y=\"117.0\" text-anchor=\"middle\">27.8%</text><rect class=\"dg-box\" x=\"510\" y=\"66\" width=\"92\" height=\"70\" rx=\"8\"/><text class=\"dg-t\" x=\"556.0\" y=\"95.0\" text-anchor=\"middle\">6 天</text><text class=\"dg-t\" x=\"556.0\" y=\"117.0\" text-anchor=\"middle\">25.4%</text><rect class=\"dg-box\" x=\"610\" y=\"66\" width=\"92\" height=\"70\" rx=\"8\"/><text class=\"dg-t\" x=\"656.0\" y=\"95.0\" text-anchor=\"middle\">31 天</text><text class=\"dg-t\" x=\"656.0\" y=\"117.0\" text-anchor=\"middle\">21.1%</text><rect class=\"dg-box\" x=\"10\" y=\"156\" width=\"700\" height=\"60\" rx=\"8\"/><text class=\"dg-tb\" x=\"360.0\" y=\"191.0\" text-anchor=\"middle\">1 天後 33.7%＝再學會同樣內容，比第一次省約三分之一時間</text><rect class=\"dg-box\" x=\"10\" y=\"230\" width=\"700\" height=\"60\" rx=\"8\"/><text class=\"dg-t\" x=\"360.0\" y=\"265.0\" text-anchor=\"middle\">所以：忘了不代表白學，是過去的學習留下了痕跡</text></svg><figcaption>數字是省下的時間比率，不是記得的比率</figcaption></figure><h2>實驗怎麼做</h2><p>Ebbinghaus 以自己為受試者，背誦多組無意義音節，直到連續兩次正確背出才算學會；之後在不同時間重學，記錄再背熟花多少時間。上圖七個數字就是結果。</p><h2>為什麼會忘</h2><p>記憶像三步：工人在石板上刻字（編碼）、把石板送進倉庫（儲存）、需要時再取出（提取）。刻得不清楚、保存時受干擾、堆太多沒分類，都可能讓你找不到。研究也指出，即使增加學習次數能記住更多，仍無法完全避免遺忘（Slamecka &amp; McElree, 1983）。</p><h2>怎麼學比較久</h2><p>Cepeda 等人（2006）的研究回顧發現，相比短時間集中重複，把複習分散在不同時間，通常更有利於長期記憶。可能的原因是：內容太熟悉時大腦會減少投入，隔一段時間後熟悉感降低，大腦會更認真看待每個訊息。</p><h2>一個容易忽略的重點</h2><p>很多人讀到「一天後只剩 33.7%」，會以為自己一天就忘掉三分之二。其實那是「重學時能省下的時間」：隔了一天再學一次，只要花原本約三分之二的力氣就能再背熟。換句話說，第一次學並沒有消失，只是需要再提取。</p><h2>可以怎麼用</h2><p>把今天要記的東西，排成「今天、三天後、一星期後」各複習五分鐘，而不是今天讀三遍。</p><p class=\"src\">來源與備註：「心裡享」（@injoy_mind），Threads，2026-11-23 發文；引用的研究為已發表文獻，貼文未附連結，部分細節未逐項查對。</p>",
+   "ai_cmd": null,
+   "label": "　舊文 11/24",
+   "related": [
+    {
+     "title": "新手怎麼讀文獻、做紀錄才不會忘？",
+     "ref": "2026-11-10-h8",
+     "note": "已統整/2026-11-08/2026-11-08-新手怎麼讀文獻與做紀錄-留言建議.md",
+     "relation": "補充",
+     "why": "讀完怎麼做紀錄才不會忘，是複習的前提"
+    },
+    {
+     "title": "用 Claude 當個人導師學任何東西：15 個學習提示詞",
+     "ref": "2026-11-16-h12",
+     "note": "已統整/2026-11-14/2026-11-14-用Claude學任何東西-15個學習提示詞.md",
+     "relation": "接續",
+     "why": "用 AI 當導師，幫你安排複習與學習"
+    }
+   ]
+  },
+  {
+   "topic": "社會與商業",
+   "title": "Live First, Content Later：先是生活，再來才是內容",
+   "quote": "生活過得夠真，內容自己會長出來",
+   "action": "今天做一件值得記下來的小事，不拍照也沒關係",
+   "blurb": "策略是在行動裡長出來的。AI 讓產出變快，更容易忘了生活才是核心；先把生活過豐富，內容就不會枯竭。",
+   "note": "已統整/2026-11-17/2026-11-17-Live-First-Content-Later-先是生活再來才是內容-raycheng.md",
+   "is_new": false,
+   "body_html": "<p>創作者最常見的焦慮，是「我該用什麼內容策略」。Threads 作者 @raycheng.note 引用自己在 Podcast 聽到的一句話「Live First, Content Later（先是生活，再來才是內容）」，提醒大家別本末倒置。</p><figure class=\"diagram\"><svg viewBox=\"0 0 720 230\"><rect class=\"dg-box\" x=\"10\" y=\"10\" width=\"340\" height=\"44\" rx=\"8\"/><text class=\"dg-tb\" x=\"180.0\" y=\"37.0\" text-anchor=\"middle\">先內容，再生活</text><rect class=\"dg-hl\" x=\"370\" y=\"10\" width=\"340\" height=\"44\" rx=\"8\"/><text class=\"dg-ths\" x=\"540.0\" y=\"37.0\" text-anchor=\"middle\">先生活，再內容</text><rect class=\"dg-box\" x=\"10\" y=\"66\" width=\"340\" height=\"60\" rx=\"8\"/><text class=\"dg-t\" x=\"180.0\" y=\"101.0\" text-anchor=\"middle\">追效率、變現、流量</text><rect class=\"dg-box\" x=\"370\" y=\"66\" width=\"340\" height=\"60\" rx=\"8\"/><text class=\"dg-t\" x=\"540.0\" y=\"101.0\" text-anchor=\"middle\">開創生活的各種專案</text><rect class=\"dg-box\" x=\"10\" y=\"138\" width=\"340\" height=\"60\" rx=\"8\"/><text class=\"dg-t\" x=\"180.0\" y=\"173.0\" text-anchor=\"middle\">久了內容枯竭、殆盡</text><rect class=\"dg-box\" x=\"370\" y=\"138\" width=\"340\" height=\"60\" rx=\"8\"/><text class=\"dg-t\" x=\"540.0\" y=\"173.0\" text-anchor=\"middle\">記錄思考、投入、實踐、調整</text></svg><figcaption>兩種順序，兩種結果</figcaption></figure><h2>作者的六個想法</h2><ul><li>策略多半是在親身行動與執行中逐步長出來的，不是先想好的。</li><li>生活比內容更優先；內容只是記錄生活的媒介與鏡頭。</li><li>AI 讓產出更快、更簡單，人容易只想著提升效率、變現、流量，卻忘了生活才是核心。</li><li>選擇「先內容、後生活」，過一段時間終究會內容枯竭。</li><li>最有價值的內容，是你開創生活裡的各種專案，並記錄自己如何思考、投入、實踐、調整與優化。</li><li>把生活過得更豐富、更美好，持續提升品質與品味，就是持續輸出內容的最佳方法。</li></ul><p>有網友認同：真實體驗最有價值，太早談內容與策略，會稀釋獨特性。作者回應：「真實」是 AI 時代最不可或缺的價值。</p><h2>可以怎麼用</h2><p>這週挑一件你本來就想做的事（學做一道菜、走一條新路），做的時候只記下三句話：想了什麼、遇到什麼、改了什麼。</p><p class=\"src\">來源與備註：@raycheng.note，Threads，2026-11-16 發文；是作者聽 Podcast 後的個人感想，那個節目名稱與這句話的原始出處未查到。</p>",
+   "ai_cmd": null,
+   "label": "　舊文 11/17",
+   "related": [
+    {
+     "title": "2026-11-03-從述到作-內容的價值在於形成自己的判斷",
+     "ref": null,
+     "note": "已統整/2026-11-03/2026-11-03-從述到作-內容的價值在於形成自己的判斷.md",
+     "relation": "補充",
+     "why": "做內容之前，先形成自己的判斷"
+    },
+    {
+     "title": "Dan Koe：2027 年最賺錢的 AI 生意是「一人創意團隊」",
+     "ref": "2026-11-12-h7",
+     "note": "已統整/2026-11-04/2026-11-04-DanKoe-2027最賺錢的AI生意-一人創意團隊.md",
+     "relation": "對照",
+     "why": "一邊重生活，一邊談內容變現的路線"
+    }
+   ]
+  },
+  {
+   "topic": "寫作與設計",
+   "title": "第一屆《精美網頁大賽》：留言貼網站作品",
+   "quote": "看別人怎麼把一個想法做成網站，是最快的設計課",
+   "action": "今天挑其中一個網站，看十分鐘，寫下你最喜歡的一個細節",
+   "blurb": "一串人在留言貼自己做的網站：作品集、部落格、NGO 官網、自製小工具。把它當設計參考庫，看別人怎麼呈現想法。",
+   "note": "已統整/2026-11-14/2026-11-14-精美網頁大賽-留言網站清單-留言串.md",
+   "is_new": false,
+   "body_html": "<p>Threads 上有帳號宣布辦「第一屆《精美網頁大賽》」：自己做的網站、作品集、品牌官網，或私藏寶藏網站，都能留言參賽，不限風格、類型、技術。留言串於是變成一份網站清單，很適合當網頁設計的靈感來源。</p><figure class=\"diagram\"><svg viewBox=\"0 0 720 300\"><rect class=\"dg-box\" x=\"220\" y=\"10\" width=\"280\" height=\"44\" rx=\"8\"/><text class=\"dg-tb\" x=\"360.0\" y=\"37.0\" text-anchor=\"middle\">留言裡的網站</text><line class=\"dg-line\" x1=\"360\" y1=\"54\" x2=\"360\" y2=\"70\"/><line class=\"dg-line\" x1=\"110\" y1=\"70\" x2=\"610\" y2=\"70\"/><line class=\"dg-line\" x1=\"110\" y1=\"70\" x2=\"110\" y2=\"86\"/><line class=\"dg-line\" x1=\"360\" y1=\"70\" x2=\"360\" y2=\"86\"/><line class=\"dg-line\" x1=\"610\" y1=\"70\" x2=\"610\" y2=\"86\"/><rect class=\"dg-box\" x=\"10\" y=\"86\" width=\"200\" height=\"150\" rx=\"8\"/><text class=\"dg-t\" x=\"110.0\" y=\"133.0\" text-anchor=\"middle\">個人作品與部落格</text><text class=\"dg-t\" x=\"110.0\" y=\"155.0\" text-anchor=\"middle\">akajlu.com</text><text class=\"dg-t\" x=\"110.0\" y=\"177.0\" text-anchor=\"middle\">yueswater.com</text><text class=\"dg-t\" x=\"110.0\" y=\"199.0\" text-anchor=\"middle\">melynova.com（自述用 AI 工具做）</text><rect class=\"dg-box\" x=\"260\" y=\"86\" width=\"200\" height=\"150\" rx=\"8\"/><text class=\"dg-t\" x=\"360.0\" y=\"144.0\" text-anchor=\"middle\">組織與公司官網</text><text class=\"dg-t\" x=\"360.0\" y=\"166.0\" text-anchor=\"middle\">roamer-tech.com（VS Code 風格互動官網）</text><text class=\"dg-t\" x=\"360.0\" y=\"188.0\" text-anchor=\"middle\">hkvchorus.org（香港 NGO）</text><rect class=\"dg-hl\" x=\"510\" y=\"86\" width=\"200\" height=\"150\" rx=\"8\"/><text class=\"dg-ths\" x=\"610.0\" y=\"144.0\" text-anchor=\"middle\">自製工具與創意</text><text class=\"dg-ths\" x=\"610.0\" y=\"166.0\" text-anchor=\"middle\">m0324.github.io/sellercalculator（蝦皮手續費試算）</text><text class=\"dg-ths\" x=\"610.0\" y=\"188.0\" text-anchor=\"middle\">把投資族群做成星球與星系的看盤網站</text></svg><figcaption>三類作品</figcaption></figure><h2>清單內容</h2><ul><li><strong>個人作品集</strong>：akajlu.com。</li><li><strong>部落格</strong>：yueswater.com。</li><li><strong>個人網站</strong>（作者自述用 AI 工具製作）：melynova.com。</li><li><strong>互動式形象官網</strong>：roamer-tech.com，網頁設計公司官網，風格模仿 VS Code，作者在求意見。</li><li><strong>NGO 官網</strong>：hkvchorus.org，留言者替香港團體搭建。</li><li><strong>自製免費工具</strong>：蝦皮手續費試算網站。</li><li><strong>創意企劃</strong>：台灣投資看盤網站，把族群設計成星球與星系（頁面沒給網址）。</li></ul><p>這些網站我沒有逐一打開核對，品質請自己看。</p><h2>看網站時可以問自己</h2><p>第一眼的感覺是什麼？它想讓誰用？最先看到的是內容還是裝飾？這三個問題比「好不好看」更能幫你學到東西。</p><h2>可以怎麼用</h2><p>挑一個風格跟你最不同的網站，看十分鐘，寫下一個「如果是我會怎麼做」的小改法。</p><p class=\"src\">來源與備註：Threads 作品展示串，帳號 @lessonnow_flashcard，2026-11-14；留言網站的內容與品質沒有逐一確認。</p>",
+   "ai_cmd": null,
+   "label": "　舊文 11/14",
+   "related": [
+    {
+     "title": "ui-ux-pro-max-skill：做網頁前，先讓 Claude Code 配好設計",
+     "ref": "2026-11-13-h9",
+     "note": "已統整/2026-11-08/2026-11-08-ui-ux-pro-max-skill-Claude-Code做網頁先配好設計.md",
+     "relation": "補充",
+     "why": "做網頁前先讓 AI 配好設計"
+    },
+    {
+     "title": "AI 做的 HTML 網頁怎麼分享",
+     "ref": "2026-11-20-h6",
+     "note": "已統整/2026-11-14/2026-11-14-AI做的HTML網頁-用GitHub-Pages分享成網址.md",
+     "relation": "接續",
+     "why": "網頁做好後，怎麼分享成網址"
+    }
+   ]
+  }
+ ],
+ "also": [
+  "什麼時候該用 Claude Fable：三個情境，讓 Opus 去請教 Fable",
+  "請 Meta AI 整理「個人興趣與演算法畫像」的提示詞"
+ ],
+ "question": "晚上洗碗時，你想順便練一句外語旁白，你會怎麼開口？",
+ "question_options": [
+  "邊做邊小聲說「我正在洗杯子」",
+  "錄下一句，睡前聽一次",
+  "太累了，先在心裡默念一句就好"
+ ],
+ "focus_action": "今晚寫三行日記，不用網路用語，把「好煩」說得更細",
+ "question_note": "已統整/2026-12-09/2026-12-09-沒有語言環境也能練口說-kall.iz4.md",
+ "date": "2026-12-10",
+ "answer_uri": "obsidian://open?vault=%E7%9F%A5%E8%AD%98%E5%BA%AB&file=%E9%96%B1%E8%AE%80%E5%A0%B1%E5%91%8A/%E9%9B%BB%E5%AD%90%E5%A0%B1/%E5%9B%9E%E7%AD%94/2026-12-10-%E5%9B%9E%E7%AD%94"
+}
