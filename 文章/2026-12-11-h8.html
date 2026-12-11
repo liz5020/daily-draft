@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>讓 AI 做的網頁不再一看就是 AI 做的</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../站台/style.css">
+</head>
+<body>
+<header class="wrap mast small">
+ <div class="rule1"></div>
+ <div class="dateline"><span>2026年12月11日　星期五</span><span class="mid">第 25 期</span>
+  <div class="theme" role="group" aria-label="顏色模式"><button type="button" data-mode="auto">自動</button><button type="button" data-mode="light">淺色</button><button type="button" data-mode="dark">深色</button></div></div>
+ <h1><a href="../index.html">今日草稿</a></h1>
+ <p class="en">TODAY'S DRAFT</p>
+ 
+ 
+ <nav aria-label="主題"><ul><li><a href="../index.html">首頁</a></li><li><a href="../主題/心理與自我照顧.html">心理與自我照顧</a></li><li><a href="../主題/人生方向與故事.html">人生方向與故事</a></li><li><a href="../主題/思考與決策.html">思考與決策</a></li><li><a href="../主題/學習與研究.html">學習與研究</a></li><li><a href="../主題/表達與人際關係.html">表達與人際關係</a></li><li><a href="../主題/社會與商業.html">社會與商業</a></li><li><a href="../主題/寫作與設計.html" aria-current=page>寫作與設計</a></li><li><a href="../主題/其他.html">其他</a></li><li><a href="../主題/個人系統與工具.html">個人系統與工具</a></li><li><a href="../主題/AI 協作與治理.html">AI 協作與治理</a></li><li><a href="../往期.html">往期</a></li></ul></nav>
+</header>
+
+<div class="crumb wrap"><a href="../各期/2026-12-11.html">← 回到 2026-12-11 這一期</a></div>
+<main class="wrap"><article class="article"><div class="kick">約 1 分鐘　頭條　寫作與設計　舊文 11/14</div><h1>讓 AI 做的網頁不再一看就是 AI 做的</h1><p>帳號 alvin.714_ 介紹 GitHub 專案 Nutlope/hallmark，一個給 Claude Code、Codex、Cursor、OpenCode 使用的設計 Skill（寫給 AI 的工作守則），目標是讓成品不像 AI 做的。</p>
+<h2>AI 味長什麼樣</h2>
+<ul>
+<li>標題上方有一行小字。</li>
+<li>全大寫的小標籤。</li>
+<li>標題裡只有一個字上色。</li>
+</ul>
+<p>留言有人說「標題只有一個字上色」太中了，看到全大寫小標就猜得到是誰做的。</p>
+<h2>它怎麼做</h2>
+<ol>
+<li>先讀專案現況（字型、色票、框架）。</li>
+<li>從 50 種主題中先挑三個適合的給你選，再依頁面任務排版（預約頁會訂位、商店會賣東西）。</li>
+<li>先單獨做最上方的主視覺區並審查。</li>
+<li>在真實的網頁環境用 8 種寬度檢查。</li>
+<li>由全新上下文的審查者把關。</li>
+</ol>
+<h2>三種用法</h2>
+<ul>
+<li>從零做產品頁或店家頁，避開千篇一律的風格。</li>
+<li>重新設計既有頁面，保留內容與功能連結。</li>
+<li>只審查現有頁面，列出「AI 味」問題而不改動。</li>
+</ul>
+<h2>使用前的提醒</h2>
+<p>專案是 Together AI 的 Nutlope（Hassan El Mghari）製作，採 MIT 授權。Skill 會在你的環境裡執行，使用前先讀它的 SKILL.md；星數各處說法不一，不必看重。</p>
+<h2>可以怎麼用</h2>
+<p>先選一個你不重要的小頁面，只用「審查」模式，看它列出哪些 AI 味問題，再決定要不要裝。</p><p class="src">來源與備註：帳號 alvin.714_，2026-11-14 於 Threads 發文；專案確實存在於 GitHub，細節以專案頁為準。</p><section class="cmd"><h2>給 Claude Code 的指令</h2><p class="when"><strong>適合情境：</strong>你想讓 Claude Code 做的網頁不再千篇一律，但還不確定要不要裝這個 Skill 時</p><pre id="cmdtext">請先讀懂下面的需求，列出你打算讀哪些檔案、改哪些地方、步驟是什麼，等我說「好」再動手；不要直接修改或刪除任何檔案。
+
+請幫我評估 GitHub 專案 Nutlope/hallmark（給 AI 寫程式工具用的設計 Skill）：
+1. 先讀它的 README 與 SKILL.md，用白話告訴我它會做哪些事、會在我的電腦執行什麼指令、需要哪些權限。
+2. 列出安裝前我該注意的風險，若有不明確的地方請直接標出。
+3. 在我同意之前，不要安裝、不要執行它的腳本。
+4. 接著打開我指定的一個靜態網頁，只用「審查」的角度，列出這個頁面有哪些常見的「AI 味」問題（例如標題上方小字、全大寫小標、標題只有一個字上色），不要修改任何檔案。</pre><button type="button" class="btn copy" id="copybtn">一鍵複製</button><p class="sub">貼進 Claude Code 後，它會先列出要改什麼、等你說「好」才動手。同一份指令也存在原筆記的「給 AI 的指令」。</p></section><section class="rel"><h2>延伸閱讀</h2><p class="sub">以下是別篇的內容，和這篇的重點分開看。</p><ul><li><span class="rl">補充</span><a href="2026-12-09-h12.html">2026-11-08-Skillry-網頁模板Skill-別再藍紫漸層</a><span class="why">同樣解決AI網頁千篇一律，給了現成的模板做法</span></li><li><span class="rl">補充</span><a href="2026-11-13-h9.html">ui-ux-pro-max-skill：做網頁前，先讓 Claude Code 配好設計</a><span class="why">做網頁前先讓Claude配好設計，是另一種工具</span></li><li><span class="rl">對照</span><a href="obsidian://open?vault=%E7%9F%A5%E8%AD%98%E5%BA%AB&amp;file=%E5%B7%B2%E7%B5%B1%E6%95%B4/2026-11-04/2026-11-04-Humanizer-%E6%AA%A2%E6%9F%A5AI%E5%91%B3%E7%9A%84%E9%96%8B%E6%BA%90%E5%B7%A5%E5%85%B7" title="在 Obsidian 打開">2026-11-04-Humanizer-檢查AI味的開源工具</a><span class="why">一個修視覺的AI味，一個修文字的AI味</span></li></ul></section><p class="src">原筆記：2026-11-14-hallmark-讓AI做的網頁不像AI做的　<a href="obsidian://open?vault=%E7%9F%A5%E8%AD%98%E5%BA%AB&amp;file=%E5%B7%B2%E7%B5%B1%E6%95%B4/2026-11-14/2026-11-14-hallmark-%E8%AE%93AI%E5%81%9A%E7%9A%84%E7%B6%B2%E9%A0%81%E4%B8%8D%E5%83%8FAI%E5%81%9A%E7%9A%84" style="border-bottom:1.5px solid var(--hl)">在 Obsidian 打開</a></p></article>
+<div class="pn"><a href="2026-12-11-h7.html" style="border-bottom:1.5px solid var(--hl)">← 上一則</a><a href="2026-12-11-h9.html" style="border-bottom:1.5px solid var(--hl)">下一則 →</a></div></main>
+<footer class="wrap">今日草稿 ・ 內容整理自你的知識庫筆記，出處與細節都留在原筆記</footer>
+<script src="../站台/theme.js"></script>
+</body>
+</html>
