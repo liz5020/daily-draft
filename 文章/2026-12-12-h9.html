@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Skill 設計風格圖鑑：缺畫面靈感時的風格庫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../站台/style.css">
+</head>
+<body>
+<header class="wrap mast small">
+ <div class="rule1"></div>
+ <div class="dateline"><span>2026年12月12日　星期六</span><span class="mid">第 26 期</span>
+  <div class="theme" role="group" aria-label="顏色模式"><button type="button" data-mode="auto">自動</button><button type="button" data-mode="light">淺色</button><button type="button" data-mode="dark">深色</button></div></div>
+ <h1><a href="../index.html">今日草稿</a></h1>
+ <p class="en">TODAY'S DRAFT</p>
+ 
+ 
+ <nav aria-label="主題"><ul><li><a href="../index.html">首頁</a></li><li><a href="../主題/心理與自我照顧.html">心理與自我照顧</a></li><li><a href="../主題/人生方向與故事.html">人生方向與故事</a></li><li><a href="../主題/思考與決策.html">思考與決策</a></li><li><a href="../主題/學習與研究.html">學習與研究</a></li><li><a href="../主題/表達與人際關係.html">表達與人際關係</a></li><li><a href="../主題/社會與商業.html">社會與商業</a></li><li><a href="../主題/寫作與設計.html" aria-current=page>寫作與設計</a></li><li><a href="../主題/其他.html">其他</a></li><li><a href="../主題/個人系統與工具.html">個人系統與工具</a></li><li><a href="../主題/AI 協作與治理.html">AI 協作與治理</a></li><li><a href="../往期.html">往期</a></li></ul></nav>
+</header>
+
+<div class="crumb wrap"><a href="../各期/2026-12-12.html">← 回到 2026-12-12 這一期</a></div>
+<main class="wrap"><article class="article"><div class="kick">約 2 分鐘　頭條　寫作與設計　舊文 11/14</div><h1>Claude Code Skill 設計風格圖鑑：缺畫面靈感時的風格庫</h1><p>做網頁或簡報時，最痛苦的是「不知道要長成什麼樣子」。Threads 作者 @monnx_617 分享一個網路上的「Claude Code Skill 設計風格圖鑑」：把一種種設計語言各寫成一份 Skill（讓 Claude 照著做事的說明檔），缺靈感時挑一個風格就能開工。</p><h2>圖鑑裡有什麼</h2><p>貼文當時是 40 種風格（25 種靜態、15 種動態），作者的原頁面現在已擴充到 58 種，分為靜態、動態、行動三類。幾個例子：</p><ul><li><strong>主流介面</strong>：玻璃擬態、新擬物化、Material You、極簡主義、沉浸暗黑。</li><li><strong>復古懷舊</strong>：蒸氣波、Y2K 千禧、90 年代網頁、80 年代合成波、包浩斯。</li><li><strong>實驗前衛</strong>：野獸派、故障藝術、賽博龐克、構成主義、雜誌排版。</li><li><strong>文化在地</strong>：日式禪意、中國風國潮、北歐極簡、瑞士國際風格、台灣廟會。</li><li><strong>動態效果</strong>：視差滾動、滾動進度、錯落淡入、打字機標題、滑鼠光暈、3D 傾斜卡片。</li></ul><p>每個風格都用同一個音樂節網頁當示範題材，可以直接開完整作品，也能複製 Skill 使用。</p><h2>作者的做法</h2><ol><li>先在 Claude Code 主對話裡寫好 SKILL.md，定義風格。</li><li>再派一個子代理讀這份 Skill，產出單檔 HTML 網頁，這樣不會被先前的對話記憶影響。</li><li>需要圖片時，請 Claude Code 呼叫 Codex 來產圖；作者說這解決了 Claude Code 不能產圖的問題。</li></ol><h2>留言的提醒</h2><p>有人說 40 種風格很猛，但最後還是要看場景有沒有抓準，不然只是換皮。作者同意：場景搭配很關鍵，設計的靈魂還是靠每個人發揮。</p><h2>可以怎麼用</h2><p>下次做一頁介紹或簡報，先不要想「怎麼設計」，而是先問「這頁要給誰看、在什麼場合」，再從上面選一兩個風格比對。場景決定風格，不是風格決定場景。</p><p class='src'>來源與備註：Threads 作者 @monnx_617，2026 年 5 月 17 日；圖鑑頁面由 casper.tw 提供，頁面現況比貼文新；「Codex 產圖」為作者自述。</p><section class="cmd"><h2>給 Claude Code 的指令</h2><p class="when"><strong>適合情境：</strong>你要做一個網頁或簡報，想讓 Claude 照固定風格做出來時</p><pre id="cmdtext">請先讀懂下面的需求，列出你打算讀哪些檔案、改哪些地方、步驟是什麼，等我說「好」再動手；不要直接修改或刪除任何檔案。
+
+請幫我為一個「＿＿」（例如：個人作品集網頁）建立一份風格說明檔 SKILL.md。步驟：1. 先問我這個頁面是給誰看、在什麼場合。2. 根據答案，從「極簡主義、日式禪意、瑞士國際風格、沉浸暗黑」中推薦一個風格，說明為什麼適合。3. 在 SKILL.md 寫清楚這個風格的色彩、字體、留白、版面規則與禁止事項。4. 再依這份 SKILL.md 產出一個單檔 HTML 示範頁。5. 最後列出三個我可以微調的地方。請用白話，不要使用我沒要求的裝飾。</pre><button type="button" class="btn copy" id="copybtn">一鍵複製</button><p class="sub">貼進 Claude Code 後，它會先列出要改什麼、等你說「好」才動手。同一份指令也存在原筆記的「給 AI 的指令」。</p></section><section class="rel"><h2>延伸閱讀</h2><p class="sub">以下是別篇的內容，和這篇的重點分開看。</p><ul><li><span class="rl">補充</span><a href="2026-11-13-h9.html">ui-ux-pro-max-skill：做網頁前，先讓 Claude Code 配好設計</a><span class="why">同樣是讓 Claude Code 做網頁前先配好設計的工具</span></li><li><span class="rl">補充</span><a href="2026-11-10-h11.html">把 Anthropic 官網配圖風格做成 Skill（版畫雜誌風插畫）</a><span class="why">另一套風格 Skill，可和風格圖鑑一起挑</span></li><li><span class="rl">接續</span><a href="2026-11-20-h6.html">AI 做的 HTML 網頁怎麼分享</a><span class="why">網頁做好後，怎麼分享成網址給別人看</span></li></ul></section><p class="src">原筆記：2026-11-14-Claude-Code-Skill設計風格圖鑑-40種　<a href="obsidian://open?vault=%E7%9F%A5%E8%AD%98%E5%BA%AB&amp;file=%E5%B7%B2%E7%B5%B1%E6%95%B4/2026-11-14/2026-11-14-Claude-Code-Skill%E8%A8%AD%E8%A8%88%E9%A2%A8%E6%A0%BC%E5%9C%96%E9%91%91-40%E7%A8%AE" style="border-bottom:1.5px solid var(--hl)">在 Obsidian 打開</a></p></article>
+<div class="pn"><a href="2026-12-12-h8.html" style="border-bottom:1.5px solid var(--hl)">← 上一則</a><a href="2026-12-12-h10.html" style="border-bottom:1.5px solid var(--hl)">下一則 →</a></div></main>
+<footer class="wrap">今日草稿 ・ 內容整理自你的知識庫筆記，出處與細節都留在原筆記</footer>
+<script src="../站台/theme.js"></script>
+</body>
+</html>
