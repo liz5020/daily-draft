@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heptabase 外掛：把文獻做成五種風格的教學影片</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../站台/style.css">
+</head>
+<body>
+<header class="wrap mast small">
+ <div class="rule1"></div>
+ <div class="dateline"><span>2026年12月14日　星期一</span><span class="mid">第 28 期</span>
+  <div class="theme" role="group" aria-label="顏色模式"><button type="button" data-mode="auto">自動</button><button type="button" data-mode="light">淺色</button><button type="button" data-mode="dark">深色</button></div></div>
+ <h1><a href="../index.html">今日草稿</a></h1>
+ <p class="en">TODAY'S DRAFT</p>
+ 
+ 
+ <nav aria-label="主題"><ul><li><a href="../index.html">首頁</a></li><li><a href="../主題/心理與自我照顧.html">心理與自我照顧</a></li><li><a href="../主題/人生方向與故事.html">人生方向與故事</a></li><li><a href="../主題/思考與決策.html">思考與決策</a></li><li><a href="../主題/學習與研究.html" aria-current=page>學習與研究</a></li><li><a href="../主題/表達與人際關係.html">表達與人際關係</a></li><li><a href="../主題/社會與商業.html">社會與商業</a></li><li><a href="../主題/寫作與設計.html">寫作與設計</a></li><li><a href="../主題/其他.html">其他</a></li><li><a href="../主題/個人系統與工具.html">個人系統與工具</a></li><li><a href="../主題/AI 協作與治理.html">AI 協作與治理</a></li><li><a href="../往期.html">往期</a></li></ul></nav>
+</header>
+
+<div class="crumb wrap"><a href="../各期/2026-12-14.html">← 回到 2026-12-14 這一期</a></div>
+<main class="wrap"><article class="article"><div class="kick">約 1 分鐘　頭條　學習與研究　舊文 11/12</div><h1>Heptabase 外掛：把文獻做成五種風格的教學影片</h1><p>Heptabase 的 Alan 發現，請 Claude Code 為正在讀的教科書做 3Blue1Brown 風格的教學影片，效果驚人。於是他做了一個提升教學品質的外掛，用它做了近百支影片，再整合進 Heptabase 官方插件，免費、開源、不需註冊。</p>
+<figure class="diagram"><svg viewBox="0 0 720 226"><rect class="dg-box" x="210" y="10" width="300" height="46" rx="8"/><text class="dg-t" x="360.0" y="38.0" text-anchor="middle">五位「老師」，各教一類內容</text><line class="dg-line" x1="360" y1="56" x2="360" y2="76"/><line class="dg-line" x1="83.2" y1="76" x2="636.8000000000001" y2="76"/><line class="dg-line" x1="83.2" y1="76" x2="83.2" y2="96"/><rect class="dg-hl" x="20.0" y="96" width="126.4" height="110" rx="8"/><text class="dg-ths" x="83.2" y="134.0" text-anchor="middle">Theo</text><text class="dg-ths" x="83.2" y="156.0" text-anchor="middle">動畫推導</text><text class="dg-ths" x="83.2" y="178.0" text-anchor="middle">數學、科學</text><line class="dg-line" x1="221.60000000000002" y1="76" x2="221.60000000000002" y2="96"/><rect class="dg-box" x="158.4" y="96" width="126.4" height="110" rx="8"/><text class="dg-t" x="221.60000000000002" y="134.0" text-anchor="middle">Fabian</text><text class="dg-t" x="221.60000000000002" y="156.0" text-anchor="middle">小世界模擬</text><text class="dg-t" x="221.60000000000002" y="178.0" text-anchor="middle">市場、政治</text><line class="dg-line" x1="360.0" y1="76" x2="360.0" y2="96"/><rect class="dg-box" x="296.8" y="96" width="126.4" height="110" rx="8"/><text class="dg-t" x="360.0" y="134.0" text-anchor="middle">Mason</text><text class="dg-t" x="360.0" y="156.0" text-anchor="middle">先做原型</text><text class="dg-t" x="360.0" y="178.0" text-anchor="middle">工程概念</text><line class="dg-line" x1="498.40000000000003" y1="76" x2="498.40000000000003" y2="96"/><rect class="dg-box" x="435.20000000000005" y="96" width="126.4" height="110" rx="8"/><text class="dg-t" x="498.40000000000003" y="134.0" text-anchor="middle">Sophie</text><text class="dg-t" x="498.40000000000003" y="156.0" text-anchor="middle">案例改情境</text><text class="dg-t" x="498.40000000000003" y="178.0" text-anchor="middle">哲學、爭議</text><line class="dg-line" x1="636.8000000000001" y1="76" x2="636.8000000000001" y2="96"/><rect class="dg-box" x="573.6" y="96" width="126.4" height="110" rx="8"/><text class="dg-t" x="636.8000000000001" y="134.0" text-anchor="middle">Clio</text><text class="dg-t" x="636.8000000000001" y="156.0" text-anchor="middle">歷史轉折</text><text class="dg-t" x="636.8000000000001" y="178.0" text-anchor="middle">概念怎麼誕生</text></svg><figcaption>依內容類型，Claude 會幫每支影片選老師</figcaption></figure>
+<h2>怎麼用</h2>
+<p>把想讀的文獻交給 Claude，它會先讀過，規劃一系列影片，並替每支影片決定最好的教學方式。除了影片，Claude 也會把內容整理成筆記，攤在白板上方便複習，可一鍵存進 Heptabase。</p>
+<h2>五位老師的差別</h2>
+<ul><li><strong>Theo：</strong>像 3Blue1Brown，用動畫一步步推導每個概念，適合數學與科學。</li><li><strong>Fabian：</strong>設定一個由不同參與者組成的小世界，模擬他們的選擇會帶來什麼結果，適合市場、政治這類光看規則很難懂的主題。</li><li><strong>Mason：</strong>先做簡單的原型，再一步步改造，適合工程概念。</li><li><strong>Sophie：</strong>像桑德爾《正義》那堂課，先給案例，再逐步改變情境，讓你看見自己的盲點，適合哲學與有分歧的議題。</li><li><strong>Clio：</strong>講歷史轉折與概念是怎麼被發現的。</li></ul>
+<h2>限制</h2>
+<p>作者坦承 Claude 的教學能力還有待加強，但製作影片的能力很好；他也歡迎使用者回饋影片品質。「效果好」是作者自述，用之前可先拿一小章試看看。</p>
+<h2>可以怎麼用</h2>
+<p>挑一篇你一直沒讀完的文章，先想「它屬於哪一類」（推導？爭議？歷史？），再請 AI 用對應的教法講給你聽。</p>
+<p class="src">來源與備註：@alan.hepta（Heptabase）於 2026-11-10 在 Threads 發表；官方外掛頁確實存在，各風格的實際成效未逐一試過。</p><section class="cmd"><h2>給 Claude Code 的指令</h2><p class="when"><strong>適合情境：</strong>你有一份讀不懂的長文獻，想請 Claude 換個教法講給你聽時</p><pre id="cmdtext">請先讀懂下面的需求，列出你打算讀哪些檔案、改哪些地方、步驟是什麼，等我說「好」再動手；不要直接修改或刪除任何檔案。
+
+我有一份想讀懂的文獻（我會貼上內容或路徑）。請你先完整讀過，再做三件事：1. 判斷它屬於哪一類（數學科學、市場政治、工程、哲學爭議、歷史），並說明你選這種教法的原因。2. 依該教法把內容拆成 3～5 個小單元，每個單元寫出一段講稿大綱：先講一個具體例子，再一步步推到概念；哲學或爭議類請先給案例，再逐步改變情境讓我看到盲點。3. 最後整理一張複習筆記，列出關鍵詞與一句話解釋。先給我大綱，我同意後再逐單元展開。</pre><button type="button" class="btn copy" id="copybtn">一鍵複製</button><p class="sub">貼進 Claude Code 後，它會先列出要改什麼、等你說「好」才動手。同一份指令也存在原筆記的「給 AI 的指令」。</p></section><section class="rel"><h2>延伸閱讀</h2><p class="sub">以下是別篇的內容，和這篇的重點分開看。</p><ul><li><span class="rl">補充</span><a href="2026-11-10-h4.html">用 Claude 做 Obsidian 文獻地圖：引用關係加 OpenAlex 推薦</a><span class="why">同樣用 Claude 處理文獻，一個做影片、一個做文獻地圖</span></li><li><span class="rl">接續</span><a href="2026-11-15-h7.html">文獻回顧不是讀書心得：用文獻矩陣找研究缺口</a><span class="why">文獻整理好之後，可用矩陣找出研究缺口</span></li></ul></section><p class="src">原筆記：2026-11-12-Heptabase官方外掛-用ClaudeCode把文獻做成五種風格教學影片-alan.hepta　<a href="obsidian://open?vault=%E7%9F%A5%E8%AD%98%E5%BA%AB&amp;file=%E5%B7%B2%E7%B5%B1%E6%95%B4/2026-11-12/2026-11-12-Heptabase%E5%AE%98%E6%96%B9%E5%A4%96%E6%8E%9B-%E7%94%A8ClaudeCode%E6%8A%8A%E6%96%87%E7%8D%BB%E5%81%9A%E6%88%90%E4%BA%94%E7%A8%AE%E9%A2%A8%E6%A0%BC%E6%95%99%E5%AD%B8%E5%BD%B1%E7%89%87-alan.hepta" style="border-bottom:1.5px solid var(--hl)">在 Obsidian 打開</a></p></article>
+<div class="pn"><a href="2026-12-14-h2.html" style="border-bottom:1.5px solid var(--hl)">← 上一則</a><a href="2026-12-14-h4.html" style="border-bottom:1.5px solid var(--hl)">下一則 →</a></div></main>
+<footer class="wrap">今日草稿 ・ 內容整理自你的知識庫筆記，出處與細節都留在原筆記</footer>
+<script src="../站台/theme.js"></script>
+</body>
+</html>
