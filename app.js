@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 var BASE="/daily-draft/", ORIGIN="http://x/", enc=new TextEncoder(), dec=new TextDecoder();
-var encKey, macKey, css=null, js=null, urls=[], turn=0;
+var encKey, macKey, sheets={}, js=null, urls=[], turn=0;
 function say(t){document.body.innerHTML="";var p=document.createElement("p");p.textContent=t;document.body.appendChild(p)}
 function parts(){
   var h=location.hash.slice(1), i=h.indexOf("/");
@@ -40,10 +40,17 @@ async function show(){
   if(!at.key){say("這是私人頁面，需要用專屬連結打開。");return}
   try{
     await setup(at.key);
-    if(css===null){css=dec.decode(await load("站台/style.css"));js=dec.decode(await load("站台/theme.js"))}
+    if(js===null)js=dec.decode(await load("站台/theme.js"));
     var doc=new DOMParser().parseFromString(dec.decode(await load(at.path)),"text/html");
     if(me!==turn)return;
-    doc.querySelectorAll("script,link[rel=stylesheet][href$='style.css']").forEach(function(n){n.remove()});
+    var css="", local=[];
+    doc.querySelectorAll("link[rel=stylesheet]").forEach(function(n){
+      var t=resolve(n.getAttribute("href"),at.path);
+      if(t){local.push(t.path);n.remove()}
+    });
+    for(var s of local){if(!sheets[s])sheets[s]=dec.decode(await load(s));css+=sheets[s]}
+    if(me!==turn)return;
+    doc.querySelectorAll("script").forEach(function(n){n.remove()});
     urls.forEach(URL.revokeObjectURL);urls=[];
     var head=document.head;
     head.querySelectorAll("style,link").forEach(function(n){n.remove()});
